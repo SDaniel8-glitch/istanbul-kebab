@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istanbul Kebab | Tatabánya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== VÁLTOZÓK ========== */
+        :root {
+            --primary-red: #E30A17;
+            --primary-gold: #FFCC00;
+            --primary-orange: #FF6B00;
+            --primary-dark: #1A0B0C;
+            --primary-brown: #8B4513;
+            --secondary-dark: #2C1A1B;
+            --light-cream: #FFF8E7;
+            --light-gray: #F5F5F5;
+            --medium-gray: #E0E0E0;
+            --dark-gray: #333333;
+        }
+        
+        /* ========== ALAP STÍLUSOK ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--light-cream);
+            background-color: var(--primary-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ========== FEJLÉC ========== */
+        .site-header {
+            background: rgba(26, 11, 12, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--primary-gold);
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        /* Brand/logo */
+        .brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .brand:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(227, 10, 23, 0.3);
+            border: 3px solid var(--primary-gold);
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-gold);
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tag {
+            font-size: 14px;
+            color: var(--light-cream);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+        
+        /* Fő navigáció - EGYSZERŰSÍTVE */
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-gold);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(227, 10, 23, 0.3);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(227, 10, 23, 0.5);
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-red));
+        }
+        
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--primary-gold);
+            border: 2px solid var(--primary-gold);
+        }
+        
+        .nav-btn.secondary:hover {
+            background: rgba(255, 204, 0, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        /* Mobilos navigációs gomb */
+        .nav-toggle {
+            display: none;
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            border: 2px solid var(--primary-gold);
+            color: white;
+            border-radius: 8px;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(227, 10, 23, 0.4);
+        }
+        
+        /* ========== HERO SZAKASZ ========== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(26, 11, 12, 0.9), rgba(44, 26, 27, 0.9)), 
+                        url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.1));
+            z-index: 0;
+        }
+        
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            max-width: 600px;
+        }
+        
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-gold);
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            color: var(--light-cream);
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        
+        .slogan {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--primary-gold);
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-left: 3px solid var(--primary-red);
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Gombok */
+        .btn {
+            padding: 16px 32px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            color: white;
+            box-shadow: 0 10px 20px rgba(227, 10, 23, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(227, 10, 23, 0.5);
+            border-color: var(--primary-gold);
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--primary-gold);
+            border: 3px solid var(--primary-gold);
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255, 204, 0, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 204, 0, 0.2);
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .photo {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            background: linear-gradient(135deg, rgba(227, 10, 23, 0.8), rgba(255, 107, 0, 0.8));
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 5px solid var(--primary-gold);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .photo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+        }
+        
+        /* ========== HANGULATFELMÉRŐ BANNER ========== */
+        .mood-banner {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            padding: 40px;
+            border-radius: 20px;
+            margin: 50px 0;
+            text-align: center;
+            border: 5px solid var(--primary-gold);
+            box-shadow: 0 15px 35px rgba(227, 10, 23, 0.3);
+        }
+        
+        .mood-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .mood-banner p {
+            font-size: 1.2rem;
+            color: var(--light-cream);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* ========== SZAKASZ KÖZÖS STÍLUSOK ========== */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-orange));
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--light-cream);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* ========== RÓLUNK SZAKASZ ========== */
+        .about-section {
+            background: linear-gradient(rgba(26, 11, 12, 0.95), rgba(44, 26, 27, 0.95)),
+                        url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .about-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-photo {
+            height: 450px;
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 5px solid var(--primary-gold);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .about-photo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.8;
+        }
+        
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--light-cream);
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        
+        .features {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .features li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.1rem;
+            color: var(--light-cream);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-gold);
+            font-weight: bold;
+            font-size: 1.5rem;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ========== KAPCSOLAT SZAKASZ ========== */
+        .contact-section {
+            background: linear-gradient(rgba(44, 26, 27, 0.95), rgba(26, 11, 12, 0.95)),
+                        url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-gold);
+        }
+        
+        .contact-item strong {
+            display: block;
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item p {
+            color: var(--light-cream);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .contact-item a {
+            color: var(--primary-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-item a:hover {
+            color: var(--primary-red);
+            text-decoration: underline;
+        }
+        
+        /* Térkép */
+        .terkep {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 5px solid var(--primary-gold);
+            height: 100%;
+        }
+        
+        .terkep iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            display: block;
+        }
+        
+        /* ========== LÁBLÉC ========== */
+        .site-footer {
+            background: var(--secondary-dark);
+            padding: 50px 0 30px;
+            border-top: 5px solid var(--primary-gold);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-text .name {
+            font-size: 24px;
+        }
+        
+        .footer-text .tag {
+            font-size: 13px;
+        }
+        
+        .footer-copyright p {
+            color: var(--light-cream);
+            opacity: 0.7;
+            font-size: 1rem;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* ========== RESZPONZÍV STÍLUSOK ========== */
+        @media (max-width: 1024px) {
+            .hero-inner,
+            .about-inner,
+            .contact-grid {
+                gap: 40px;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                right: 0;
+                background: rgba(26, 11, 12, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                display: none;
+                border-top: 3px solid var(--primary-gold);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+            
+            .main-nav.active {
+                display: flex;
+            }
+            
+            .hero-inner,
+            .about-inner,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            .photo,
+            .about-photo {
+                height: 300px;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .footer-brand {
+                justify-content: center;
+            }
+            
+            .mood-banner h3 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 14px 20px;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+            }
+            
+            .name {
+                font-size: 22px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .mood-banner {
+                padding: 25px;
+            }
+            
+            .mood-banner h3 {
+                font-size: 1.6rem;
+            }
+            
+            .mood-banner p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fejléc -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#">
+                <div class="logo">
+                    <img src="logo.png" alt="Istanbul Kebab Logo" width="60" height="60">
+                </div>
+                <div class="brand-text">
+                    <span class="name">Istanbul Kebab</span>
+                    <span class="tag">Tatabánya</span>
+                </div>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="kebab-jatek.html" class="nav-btn secondary">
+                    <i class="fas fa-gamepad"></i> Játék
+                </a>
+                <a href="kártyákproba.html" class="nav-btn">
+                    <i class="fas fa-utensils"></i> Étlap
+                </a>
+            </nav>
+
+            <button class="nav-toggle" aria-label="Menü" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main>
+        <!-- Hero szakasz -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <h1>Isztambuli ízek a szívünkben, magyar vendégszeretet a tányéron!</h1>
+                    <p>Ahol a keleti fűszerek találkoznak a magyar ínyencséggel. Friss alapanyagok, autentikus receptek és a legjobb minőségű húsok - minden falatban érezni a szeretetet!</p>
+                    <div class="slogan">"Nem csak ételt adunk, hanem élményt is!"</div>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="kártyákproba.html">
+                            <i class="fas fa-utensils"></i> Nézd meg az étlapot
+                        </a>
+                        <a class="btn btn-ghost" href="kebab-jatek.html">
+                            <i class="fas fa-gamepad"></i> Próbáld ki a játékot
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image" aria-hidden>
+                    <div class="photo"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hangulatfelmérő banner -->
+        <div class="container">
+            <div class="mood-banner">
+                <h3><i class="fas fa-clipboard-check"></i> Kíváncsi vagy, milyen kebab illik a hangulatodhoz?</h3>
+                <p>Próbáld ki a kebab hangulatfelmérőnket, és fedezd fel a tökéletes választást a mai hangulatodhoz!</p>
+                <a class="btn btn-ghost" href="kebab-jatek.html" style="background: rgba(255,255,255,0.1);">
+                    <i class="fas fa-play-circle"></i> Hangulatfelmérő indítása
+                </a>
+            </div>
+        </div>
+
+        <!-- Rólunk szakasz -->
+        <section id="about" class="section about-section">
+            <div class="container about-inner">
+                <div class="about-photo" aria-hidden></div>
+                <div class="about-text">
+                    <h2>Rólunk</h2>
+                    <p>Az Istanbul Kebab 2010 óta szolgálja a tatabányaiakat azzal, amit a legjobban tudunk: autentikus török ízek és magyar vendégszeretettel készült kebabokkal. Alapítónk, Ali Bey Isztambulból hozta magával a titkos családi recepteket, amelyek generációkon át szóltak.</p>
+                    <p>Nem csak ételt készítünk, hanem közösséget építünk. Vendégeink számára nemcsak egy étterem vagyunk, hanem egy második otthon, ahol mindig meleg fogadtatásban részesülnek.</p>
+                    <ul class="features">
+                        <li>Családi receptek generációkon át</li>
+                        <li>Friss, helyi alapanyagok minden nap</li>
+                        <li>Házi készítésű fűszerek és szószok</li>
+                        <li>Minőség mindenek előtt</li>
+                        <li>Barátságos és gyors kiszolgálás</li>
+                        <li>Vegán és vegetáriánus opciók</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kapcsolat szakasz -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Kapcsolat</h2>
+                    <p>Látogass el hozzánk vagy rendelj telefonon! Várunk szeretettel minden nap a kellemes környezetű és hangulatos éttermünkben.</p>
+                </header>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Elérhetőség</h3>
+                        <div class="contact-item">
+                            <strong><i class="fas fa-map-marker-alt"></i> Cím:</strong>
+                            <p>Tatabánya, Fő tér 12.<br>2800 Tatabánya, Magyarország</p>
+                        </div>
+                        <div class="contact-item">
+                            <strong><i class="fas fa-phone"></i> Telefon:</strong>
+                            <p><a href="tel:+36301234567">+36 30 123 4567</a><br>Rendeléshez és információkért</p>
+                        </div>
+                        <div class="contact-item">
+                            <strong><i class="fas fa-clock"></i> Nyitvatartás:</strong>
+                            <p>Hétfő - Péntek: 10:00 - 22:00<br>
+                            Szombat: 11:00 - 23:00<br>
+                            Vasárnap: 11:00 - 22:00</p>
+                        </div>
+                        <div class="contact-item">
+                            <strong><i class="fas fa-concierge-bell"></i> Szolgáltatások:</strong>
+                            <p>• Helyben fogyasztás<br>• Elvitel<br>• Kiszállítás (5 km-en belül)<br>• Csoportos rendelés</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-map">
+                        <div class="terkep">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2298.919614191992!2d18.395677076851367!3d47.58410912162485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476a40de785da585%3A0xab8131f4115a426a!2sIstanbul%20Kebab%20Tatab%C3%A1nya!5e0!3m2!1shu!2shu!4v1769765940035!5m2!1shu!2shu" 
+                                width="600" 
+                                height="450" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="logo.png" alt="Istanbul Kebab Logo" width="60" height="60">
+                    </div>
+                    <div class="footer-text">
+                        <span class="name">Istanbul Kebab</span>
+                        <span class="tag">Tatabánya - Íz és hagyomány 2010 óta</span>
+                    </div>
+                </div>
+                
+                <div class="footer-social">
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: var(--primary-gold); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--primary-gold); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--primary-gold); font-size: 1.5rem;"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>&copy; 2010-2024 Istanbul Kebab. Minden jog fenntartva. | <i>"Az ízek nem ismernek határokat!"</i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigáció kezelése
+        function toggleNav() {
+            const nav = document.getElementById('mainNav');
+            const toggleButton = document.querySelector('.nav-toggle');
+            
+            nav.classList.toggle('active');
+            
+            // Gomb ikon váltása
+            if (nav.classList.contains('active')) {
+                toggleButton.innerHTML = '<i class="fas fa-times"></i>';
+                toggleButton.setAttribute('aria-expanded', 'true');
+            } else {
+                toggleButton.innerHTML = '<i class="fas fa-bars"></i>';
+                toggleButton.setAttribute('aria-expanded', 'false');
+            }
+        }
+        
+        // Eseményfigyelő hozzáadása a toggle gombhoz
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButton = document.querySelector('.nav-toggle');
+            toggleButton.addEventListener('click', toggleNav);
+            
+            // Smooth scroll navigációs linkekhez
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#') && this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            // Bezárjuk a mobilos menüt
+                            if (window.innerWidth <= 768) {
+                                const nav = document.getElementById('mainNav');
+                                const toggleButton = document.querySelector('.nav-toggle');
+                                
+                                nav.classList.remove('active');
+                                toggleButton.innerHTML = '<i class="fas fa-bars"></i>';
+                                toggleButton.setAttribute('aria-expanded', 'false');
+                            }
+                            
+                            // Smooth scroll
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 90,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Háttérkép preload
+            const images = [
+                'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
+                'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            ];
+            
+            images.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        });
+
+        // Kattintás a dokumentumon kívülre - bezárja a navigációt
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('mainNav');
+            const toggleButton = document.querySelector('.nav-toggle');
+            
+            if (nav && nav.classList.contains('active') && 
+                toggleButton && !nav.contains(event.target) && 
+                !toggleButton.contains(event.target)) {
+                nav.classList.remove('active');
+                toggleButton.innerHTML = '<i class="fas fa-bars"></i>';
+                toggleButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Sticky header scroll effekt
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.site-header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(26, 11, 12, 0.98)';
+                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.background = 'rgba(26, 11, 12, 0.95)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.5)';
+            }
+        });
+    </script>
+</body>
+</html>

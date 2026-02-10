@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istanbul Kebab Hangulatfelmérő</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Alap stílusok */
+        :root {
+            --primary-red: #E30A17;
+            --primary-gold: #FFCC00;
+            --primary-orange: #FF6B00;
+            --primary-dark: #1A0B0C;
+            --primary-brown: #8B4513;
+            --happy-color: #27AE60;
+            --neutral-color: #3498DB;
+            --sad-color: #9B59B6;
+            --angry-color: #E74C3C;
+            --excited-color: #FF6B00;
+            --light-cream: #FFF8E7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-brown));
+            color: var(--light-cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        /* Fejléc */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 3px solid var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--light-cream), var(--primary-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Fő tartalom */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        /* Kérdés panel */
+        .question-panel {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(26, 11, 12, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 3px solid var(--primary-red);
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-gold);
+        }
+        
+        .question-header h2 {
+            color: var(--primary-gold);
+            font-size: 2.2rem;
+        }
+        
+        .question-number {
+            background: var(--primary-red);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-gold);
+        }
+        
+        /* Válasz opciók */
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .answer-option {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .answer-option:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .answer-option.selected {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+            background: rgba(255, 204, 0, 0.1);
+            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.3);
+        }
+        
+        .answer-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .answer-text {
+            flex: 1;
+        }
+        
+        .answer-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary-gold);
+        }
+        
+        .answer-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        
+        /* Navigációs gombok */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 3px solid var(--primary-gold);
+            box-shadow: 0 10px 20px rgba(227, 10, 23, 0.3);
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(227, 10, 23, 0.5);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .nav-btn.secondary {
+            background: linear-gradient(135deg, #3498DB, #2980B9);
+        }
+        
+        /* Eredmény panel */
+        .result-panel {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(26, 11, 12, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 3px solid var(--primary-gold);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .result-header h2 {
+            color: var(--primary-gold);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .result-mood {
+            font-size: 3.5rem;
+            font-weight: 700;
+            padding: 20px 40px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .mood-happy {
+            background: linear-gradient(135deg, var(--happy-color), #2ECC71);
+            color: white;
+        }
+        
+        .mood-neutral {
+            background: linear-gradient(135deg, var(--neutral-color), #2980B9);
+            color: white;
+        }
+        
+        .mood-sad {
+            background: linear-gradient(135deg, var(--sad-color), #8E44AD);
+            color: white;
+        }
+        
+        .mood-angry {
+            background: linear-gradient(135deg, var(--angry-color), #C0392B);
+            color: white;
+        }
+        
+        .mood-excited {
+            background: linear-gradient(135deg, var(--excited-color), #FF4500);
+            color: white;
+        }
+        
+        .mood-hungry {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            color: white;
+        }
+        
+        .result-details {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .result-details h3 {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .result-details p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .kebab-recommendation {
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-gold);
+        }
+        
+        .kebab-recommendation h3 {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recommendation-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .recommendation-list li {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            padding-left: 10px;
+            position: relative;
+        }
+        
+        .recommendation-list li:before {
+            content: "•";
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            position: absolute;
+            left: -10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        /* Lábjegyzet */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            border-top: 1px solid rgba(255, 255, 0.1);
+            width: 100%;
+        }
+        
+        /* Progress bar */
+        .progress-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-orange));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--primary-gold);
+        }
+        
+        /* Reszponzív beállítások */
+        @media (max-width: 992px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.5rem;
+            }
+            
+            .result-mood {
+                font-size: 2.8rem;
+                padding: 15px 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header p {
+                font-size: 1.1rem;
+            }
+            
+            .question-panel, .result-panel {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .answer-option {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .answer-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .result-mood {
+                font-size: 2.2rem;
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Fejléc -->
+        <header class="header">
+            <h1><i class="fas fa-clipboard-check"></i> Istanbul Kebab Hangulatfelmérő</h1>
+            <p>Válaszolj néhány kérdésre a kebabodról, és mi megmondjuk, milyen hangulatod van ma! A hangulatod alapján ajánlunk neked egy tökéletes kebabot!</p>
+        </header>
+        
+        <!-- Fő tartalom -->
+        <div class="main-content">
+            <!-- Kérdés panel -->
+            <div class="question-panel" id="question-panel">
+                <div class="progress-text">Kérdés <span id="current-question">1</span>/<span id="total-questions">5</span></div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar" style="width: 20%"></div>
+                </div>
+                
+                <div class="question-header">
+                    <div class="question-number" id="question-number">1</div>
+                    <h2>Kebab Hangulatfelmérő</h2>
+                </div>
+                
+                <div class="question-text" id="question-text">
+                    Hogyan írnád le a mai napodat eddig?
+                </div>
+                
+                <!-- Válasz opciók -->
+                <div class="answers-grid" id="answers-container">
+                    <!-- A JavaScript fogja generálni a válaszokat -->
+                </div>
+                
+                <!-- Navigációs gombok -->
+                <div class="navigation-buttons">
+                    <button class="nav-btn secondary" id="prev-btn" disabled>
+                        <i class="fas fa-arrow-left"></i> Előző kérdés
+                    </button>
+                    <button class="nav-btn" id="next-btn">
+                        Következő kérdés <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Eredmény panel -->
+            <div class="result-panel" id="result-panel">
+                <div class="result-header">
+                    <h2>A Hangulatod Eredménye</h2>
+                    <div class="result-mood mood-happy" id="result-mood">
+                        Boldog 🤩
+                    </div>
+                </div>
+                
+                <div class="result-details">
+                    <h3>Hangulat elemzés</h3>
+                    <p id="mood-analysis">Ön ma vidám és optimista hangulatban van! A válaszai alapján pozitív gondolkodásmódja van, és élvezi az élet apró örömeit.</p>
+                    <p id="mood-description">Egy ilyen napon tökéletes egy friss, könnyű kebab, amely még inkább feldobja a hangulatát!</p>
+                </div>
+                
+                <div class="kebab-recommendation">
+                    <h3><i class="fas fa-utensils"></i> Ajánlott Kebab a Hangulatodhoz</h3>
+                    <ul class="recommendation-list" id="recommendation-list">
+                        <!-- A JavaScript fogja feltölteni -->
+                    </ul>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="nav-btn secondary" id="restart-btn">
+                        <i class="fas fa-redo"></i> Új Teszt Kitöltése
+                    </button>
+                    <button class="nav-btn" id="share-btn">
+                        <i class="fas fa-share-alt"></i> Eredmény Megosztása
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lábjegyzet -->
+        <footer class="footer">
+            <p>Istanbul Kebab Hangulatfelmérő © 2023 | A tökéletes kebab mindig illik a hangulatodhoz!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Kérdések adatbázisa
+        const questions = [
+            {
+                id: 1,
+                text: "Hogyan írnád le a mai napodat eddig?",
+                answers: [
+                    {
+                        text: "Tökéletes nap! Minden jól sikerült.",
+                        value: "excited",
+                        icon: "🤩",
+                        description: "Kiválóan érzem magam, tele vagyok energiával!"
+                    },
+                    {
+                        text: "Átlagos nap, semmi különös.",
+                        value: "neutral",
+                        icon: "😐",
+                        description: "Semmi különös nem történt, minden a szokásos módon zajlik."
+                    },
+                    {
+                        text: "Egy kicsit fárasztó, de elviselhető.",
+                        value: "sad",
+                        icon: "😔",
+                        description: "Kicsit nehéz volt a nap, de nem tragikus."
+                    },
+                    {
+                        text: "Nagyon frusztráló nap volt.",
+                        value: "angry",
+                        icon: "😠",
+                        description: "Több dolog is felidegesített ma."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                text: "Milyen kebabot kívánsz ma?",
+                answers: [
+                    {
+                        text: "Egy nagy, laktató, extra feltéttel!",
+                        value: "hungry",
+                        icon: "🤤",
+                        description: "Nagyon éhes vagyok, mindenre vágyom!"
+                    },
+                    {
+                        text: "Egy friss, könnyű, salátás változatot.",
+                        value: "happy",
+                        icon: "😊",
+                        description: "Valami frissítőre vágyom."
+                    },
+                    {
+                        text: "Nem igazán vagyok éhes, csak egy kicsit.",
+                        value: "neutral",
+                        icon: "🤔",
+                        description: "Csak valami kis harapnivalóra vágyom."
+                    },
+                    {
+                        text: "Valami forró, csípős, ami felpörget!",
+                        value: "angry",
+                        icon: "🌶️",
+                        description: "Egy kis fűszerre van szükségem!"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                text: "Hogyan birkóztál meg a mai problémákkal?",
+                answers: [
+                    {
+                        text: "Könnyedén, könnyű volt minden.",
+                        value: "happy",
+                        icon: "😌",
+                        description: "Nem voltak nagy problémák."
+                    },
+                    {
+                        text: "Megoldottam, de fáradt vagyok.",
+                        value: "sad",
+                        icon: "😮‍💨",
+                        description: "Sikerült, de sok energiába került."
+                    },
+                    {
+                        text: "Még mindig birkózom velük...",
+                        value: "angry",
+                        icon: "😤",
+                        description: "Még nem sikerült megoldani őket."
+                    },
+                    {
+                        text: "Nem voltak problémák ma!",
+                        value: "excited",
+                        icon: "🎉",
+                        description: "Minden simán ment!"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                text: "Mennyire várod a vacsorát?",
+                answers: [
+                    {
+                        text: "Nagyon! Már órák óta éhes vagyok!",
+                        value: "hungry",
+                        icon: "🍽️",
+                        description: "Alig várom, hogy végre ehessem!"
+                    },
+                    {
+                        text: "Normálisan várom, mint mindig.",
+                        value: "neutral",
+                        icon: "🕔",
+                        description: "Megvárom a szokásos időt."
+                    },
+                    {
+                        text: "Nagyon várom, ma különleges lesz!",
+                        value: "excited",
+                        icon: "🤗",
+                        description: "Nagyon izgatott vagyok a vacsora miatt!"
+                    },
+                    {
+                        text: "Nem igazán érdekel, nincs étvágyam.",
+                        value: "sad",
+                        icon: "😕",
+                        description: "Nem vagyok túl éhes ma."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                text: "Milyen hangulatban lennél egy tökéletes kebab után?",
+                answers: [
+                    {
+                        text: "Teljesen elégedett és boldog!",
+                        value: "happy",
+                        icon: "😄",
+                        description: "A kebab teljesen felvidítana!"
+                    },
+                    {
+                        text: "Energiával telinek és feltöltődve!",
+                        value: "excited",
+                        icon: "⚡",
+                        description: "Új erőre kapnék!"
+                    },
+                    {
+                        text: "Kielégítve, de semlegesen.",
+                        value: "neutral",
+                        icon: "👍",
+                        description: "Normálisan érezném magam."
+                    },
+                    {
+                        text: "Megnyugodva és ellazulva.",
+                        value: "sad",
+                        icon: "😌",
+                        description: "Csak pihennék egy jót."
+                    }
+                ]
+            }
+        ];
+
+        // Hangulat értékelés rendszer
+        const moodScores = {
+            happy: 0,
+            neutral: 0,
+            sad: 0,
+            angry: 0,
+            excited: 0,
+            hungry: 0
+        };
+
+        // Hangulat leírások
+        const moodDescriptions = {
+            happy: {
+                name: "Boldog 😊",
+                analysis: "Ön ma vidám és optimista hangulatban van! A válaszai alapján pozitív gondolkodásmódja van, és élvezi az élet apró örömeit.",
+                description: "Egy ilyen napon tökéletes egy friss, könnyű kebab, amely még inkább feldobja a hangulatát!"
+            },
+            neutral: {
+                name: "Semleges 😐",
+                analysis: "Ön ma kiegyensúlyozott és nyugodt hangulatban van. A napja átlagosnak tűnik, semmi különös nem történt.",
+                description: "Egy ilyen napon egy klasszikus, megbízható kebab a legjobb választás!"
+            },
+            sad: {
+                name: "Szomorú 😔",
+                analysis: "Ön ma egy kicsit lehangolt vagy fáradt hangulatban van. Lehet, hogy a napja nehéz volt, vagy valami nem úgy sikerült, ahogy szerette volna.",
+                description: "Egy meleg, kényeztető kebab tökéletes lenne, hogy felvidítsa a hangulatát!"
+            },
+            angry: {
+                name: "Dühös 😠",
+                analysis: "Ön ma frusztrált vagy ideges hangulatban van. Valami felbosszantotta ma, vagy nehézségekkel kellett szembenéznie.",
+                description: "Egy forró, csípős kebab segíthet kiadni a feszültséget és új energiát adni!"
+            },
+            excited: {
+                name: "Izgatott 🤩",
+                analysis: "Ön ma tele van energiával és lelkesedéssel! Valami jó történt ma, vagy nagyon várat valamit.",
+                description: "Egy extra feltéttel teli, különleges kebab illik a magas energiához!"
+            },
+            hungry: {
+                name: "Éhes 🤤",
+                analysis: "Ön ma nagyon éhes és étvágyas hangulatban van! Talán nem evett eleget ma, vagy csak nagyon megkívánta a kebabot.",
+                description: "Egy nagy, laktató, mindennel megpakolt kebab az, amire ma szüksége van!"
+            }
+        };
+
+        // Kebab ajánlások
+        const kebabRecommendations = {
+            happy: [
+                "Friss salátás kebab friss zöldségekkel",
+                "Könnyű joghurtos szósz",
+                "Extra citrom a frissességért",
+                "Finom pirított hagyma a ropogóssághoz"
+            ],
+            neutral: [
+                "Klasszikus csirkés kebab",
+                "Hagyományos fűszerezés",
+                "Pita kenyér normál méretben",
+                "Jó körettel, de nem túl sok"
+            ],
+            sad: [
+                "Extra sajttal megtűzdelt kebab",
+                "Meleg, dús szósz",
+                "Extra hús a kényeztetéshez",
+                "Kicsit több fűszer a felvidító hatásért"
+            ],
+            angry: [
+                "Extra csípős kebab erős paprikával",
+                "Forró chili szósz",
+                "Extra hagyma a fokozott ízért",
+                "Kisebb darabokban, hogy könnyebb legyen fogyasztani"
+            ],
+            excited: [
+                "Különleges gourmet kebab",
+                "Ritka hozzávalók (avokádó, mangó)",
+                "Extra feltétek mindenféle",
+                "Szokatlan kombinációk a meglepetésért"
+            ],
+            hungry: [
+                "Dupla húsos, XXL méretű kebab",
+                "Mindenféle feltét egyszerre",
+                "Extra köret, extra szósz",
+                "Nagyon laktató összetevők"
+            ]
+        };
+
+        // Játék állapota
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let selectedAnswer = null;
+
+        // DOM elemek
+        const questionPanel = document.getElementById('question-panel');
+        const resultPanel = document.getElementById('result-panel');
+        const questionText = document.getElementById('question-text');
+        const answersContainer = document.getElementById('answers-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const shareBtn = document.getElementById('share-btn');
+        const questionNumber = document.getElementById('question-number');
+        const currentQuestionSpan = document.getElementById('current-question');
+        const totalQuestionsSpan = document.getElementById('total-questions');
+        const progressBar = document.getElementById('progress-bar');
+        const resultMood = document.getElementById('result-mood');
+        const moodAnalysis = document.getElementById('mood-analysis');
+        const moodDescription = document.getElementById('mood-description');
+        const recommendationList = document.getElementById('recommendation-list');
+
+        // Inicializálás
+        function initQuiz() {
+            // Kérdések számának beállítása
+            totalQuestionsSpan.textContent = questions.length;
+            
+            // Első kérdés betöltése
+            loadQuestion(currentQuestionIndex);
+            
+            // Gomb események
+            prevBtn.addEventListener('click', goToPrevQuestion);
+            nextBtn.addEventListener('click', goToNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            shareBtn.addEventListener('click', shareResults);
+        }
+
+        // Kérdés betöltése
+        function loadQuestion(index) {
+            const question = questions[index];
+            
+            // Kérdés frissítése
+            questionText.textContent = question.text;
+            questionNumber.textContent = question.id;
+            currentQuestionSpan.textContent = index + 1;
+            
+            // Progress bar frissítése
+            const progressPercentage = ((index + 1) / questions.length) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            
+            // Válaszok generálása
+            answersContainer.innerHTML = '';
+            
+            question.answers.forEach((answer, answerIndex) => {
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-option';
+                if (userAnswers[index] === answerIndex) {
+                    answerElement.classList.add('selected');
+                    selectedAnswer = answerIndex;
+                }
+                
+                answerElement.innerHTML = `
+                    <div class="answer-icon">${answer.icon}</div>
+                    <div class="answer-text">
+                        <h3>${answer.text}</h3>
+                        <p>${answer.description}</p>
+                    </div>
+                `;
+                
+                answerElement.addEventListener('click', () => selectAnswer(answerIndex));
+                answersContainer.appendChild(answerElement);
+            });
+            
+            // Navigációs gombok frissítése
+            prevBtn.disabled = index === 0;
+            
+            if (index === questions.length - 1) {
+                nextBtn.innerHTML = 'Eredmények Megtekintése <i class="fas fa-chart-bar"></i>';
+            } else {
+                nextBtn.innerHTML = 'Következő kérdés <i class="fas fa-arrow-right"></i>';
+            }
+            
+            // Ha már van válasz erre a kérdésre, jelöljük ki
+            if (userAnswers[index] !== undefined) {
+                selectedAnswer = userAnswers[index];
+                highlightSelectedAnswer();
+            } else {
+                selectedAnswer = null;
+            }
+        }
+
+        // Válasz kiválasztása
+        function selectAnswer(answerIndex) {
+            selectedAnswer = answerIndex;
+            
+            // Régi válasz eltávolítása
+            document.querySelectorAll('.answer-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Új válasz kijelölése
+            document.querySelectorAll('.answer-option')[answerIndex].classList.add('selected');
+            
+            // Válasz mentése
+            userAnswers[currentQuestionIndex] = answerIndex;
+            
+            // Következő gomb engedélyezése
+            nextBtn.disabled = false;
+        }
+
+        // Kiválasztott válasz kiemelése
+        function highlightSelectedAnswer() {
+            document.querySelectorAll('.answer-option').forEach((option, index) => {
+                if (index === selectedAnswer) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+
+        // Előző kérdés
+        function goToPrevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Következő kérdés
+        function goToNextQuestion() {
+            // Ha nincs válasz, ne engedjük továbblépni
+            if (userAnswers[currentQuestionIndex] === undefined && currentQuestionIndex < questions.length - 1) {
+                alert("Kérjük, válassz egy választ a folytatáshoz!");
+                return;
+            }
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+                
+                // Következő gomb letiltása, ha nincs válasz
+                if (userAnswers[currentQuestionIndex] === undefined) {
+                    nextBtn.disabled = true;
+                }
+            } else {
+                // Utolsó kérdés után eredmények
+                showResults();
+            }
+        }
+
+        // Eredmények kiszámítása
+        function calculateResults() {
+            // Pontok nullázása
+            Object.keys(moodScores).forEach(key => {
+                moodScores[key] = 0;
+            });
+            
+            // Válaszok kiértékelése
+            userAnswers.forEach((answerIndex, questionIndex) => {
+                if (answerIndex !== undefined) {
+                    const answer = questions[questionIndex].answers[answerIndex];
+                    moodScores[answer.value]++;
+                }
+            });
+            
+            // Legmagasabb pontszámú hangulat meghatározása
+            let maxScore = 0;
+            let userMood = "neutral";
+            
+            Object.keys(moodScores).forEach(mood => {
+                if (moodScores[mood] > maxScore) {
+                    maxScore = moodScores[mood];
+                    userMood = mood;
+                }
+            });
+            
+            return userMood;
+        }
+
+        // Eredmények megjelenítése
+        function showResults() {
+            const userMood = calculateResults();
+            const moodInfo = moodDescriptions[userMood];
+            const recommendations = kebabRecommendations[userMood];
+            
+            // Eredmény frissítése
+            resultMood.textContent = moodInfo.name;
+            resultMood.className = `result-mood mood-${userMood}`;
+            moodAnalysis.textContent = moodInfo.analysis;
+            moodDescription.textContent = moodInfo.description;
+            
+            // Ajánlások frissítése
+            recommendationList.innerHTML = '';
+            recommendations.forEach(recommendation => {
+                const li = document.createElement('li');
+                li.textContent = recommendation;
+                recommendationList.appendChild(li);
+            });
+            
+            // Panel váltás
+            questionPanel.style.display = 'none';
+            resultPanel.style.display = 'block';
+            
+            // Görgetés az eredményekhez
+            resultPanel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Teszt újrakezdése
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            selectedAnswer = null;
+            
+            // Panel váltás vissza
+            resultPanel.style.display = 'none';
+            questionPanel.style.display = 'block';
+            
+            // Első kérdés betöltése
+            loadQuestion(currentQuestionIndex);
+            
+            // Görgetés a kérdésekhez
+            questionPanel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Eredmények megosztása
+        function shareResults() {
+            const userMood = calculateResults();
+            const moodInfo = moodDescriptions[userMood];
+            
+            const shareText = `Az Istanbul Kebab Hangulatfelmérő alapján a hangulatom ma: ${moodInfo.name}\n\n${moodInfo.analysis}\n\n${moodInfo.description}\n\nAjánlott kebab: ${kebabRecommendations[userMood].join(", ")}\n\nPróbáld ki te is: ${window.location.href}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'A hangulatom ma',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareText)
+                    .then(() => {
+                        alert('Eredmény kimásolva a vágólapra!');
+                    })
+                    .catch(err => {
+                        prompt('Másold ki a szöveget a megosztáshoz:', shareText);
+                    });
+            } else {
+                prompt('Másold ki a szöveget a megosztáshoz:', shareText);
+            }
+        }
+
+        // Alkalmazás indítása
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
